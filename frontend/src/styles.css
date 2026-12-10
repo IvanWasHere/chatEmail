@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* Mint pastel palette — PRD §9.2 */
+:root {
+  --bg-app: #F7FBF8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #EFF7F1;
+  --bg-bubble-inbound: #FFE8E5;
+  --bg-bubble-outbound: #A8E6CF;
+  /* Bumped from #2E3A33 per §13 so body text keeps AA contrast on every bubble colour. */
+  --text-primary: #1F2A23;
+  --text-secondary: #5C6B63;
+  --accent-primary: #A8E6CF;
+  --accent-primary-strong: #6FCFA8;
+  --accent-secondary: #FFAAA5;
+  --accent-tertiary: #B3E5FC;
+  --border-soft: #E0EBE3;
+  --label-1: #FFD3B6;
+  --label-2: #FFAAA5;
+  --label-3: #A8E6CF;
+  --label-4: #B3E5FC;
+  --label-5: #E6E6FA;
+  --label-6: #FFF5BA;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --font-body: Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* Pastel-dark variant (P2) */
+[data-theme="dark"] {
+  --bg-app: #161C19;
+  --bg-surface: #1E2622;
+  --bg-surface-alt: #232D28;
+  --bg-bubble-inbound: #4A3634;
+  --bg-bubble-outbound: #2F5C4B;
+  --text-primary: #E6EFE9;
+  --text-secondary: #A3B3AA;
+  --accent-primary: #7CCFAE;
+  --accent-primary-strong: #A8E6CF;
+  --accent-secondary: #FF9B95;
+  --accent-tertiary: #7FC8EA;
+  --border-soft: #2F3B35;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-inbound: var(--bg-bubble-inbound);
+  --color-outbound: var(--bg-bubble-outbound);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-mint: var(--accent-primary);
+  --color-mint-strong: var(--accent-primary-strong);
+  --color-coral: var(--accent-secondary);
+  --color-sky: var(--accent-tertiary);
+  --color-line: var(--border-soft);
+  --font-sans: var(--font-body);
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+input, textarea, [contenteditable="true"], .selectable {
+  user-select: text;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary-strong);
+  outline-offset: 1px;
+}
+
+/* Native-feeling thin scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--text-secondary); }
+
+/* macOS hidden-inset title bar: let the top strip drag the window */
+.drag { --wails-draggable: drag; }
+.no-drag { --wails-draggable: no-drag; }
+
+@layer components {
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border-soft); background: var(--bg-surface); color: var(--text-primary);
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { background: var(--bg-surface-alt); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--accent-primary); border-color: var(--accent-primary); color: #1F2A23; }
+.btn-primary:hover { background: var(--accent-primary-strong); }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-square { border-radius: 6px; padding: 6px 8px; }
+.btn-danger { color: #B4413B; }
+
+.input {
+  width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-soft);
+  background: var(--bg-surface); color: var(--text-primary); font-size: 13px; outline: none;
+}
+.input:focus { border-color: var(--accent-primary-strong); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 35%, transparent); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--border-soft); background: var(--bg-surface); color: var(--text-secondary);
+}
+.chip[data-on="true"] { background: var(--accent-primary); border-color: var(--accent-primary); color: #1F2A23; }
+
+.card { background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 12px; box-shadow: var(--shadow-soft); }
+
+.menu {
+  background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 4px; min-width: 200px; z-index: 50;
+}
+.menu-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  padding: 6px 10px; border-radius: 6px; font-size: 13px; color: var(--text-primary); background: transparent; border: 0;
+}
+.menu-item:hover, .menu-item[data-active="true"] { background: var(--bg-surface-alt); }
+
+/* Chat bubbles — PRD §9.4 */
+.bubble {
+  border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45;
+  white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
+}
+.bubble a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.bubble-in { background: var(--bg-bubble-inbound); }
+.bubble-out { background: var(--bg-bubble-outbound); color: #1F2A23; }
+[data-theme="dark"] .bubble-out { color: var(--text-primary); }
+.bubble-draft { background: transparent; border: 1.5px dashed var(--accent-primary-strong); color: var(--text-primary); }
+
+}
+
+/* TipTap composer */
+.tiptap { outline: none; min-height: 180px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+.tiptap p { margin: 0 0 6px; }
+.tiptap ul, .tiptap ol { padding-left: 22px; margin: 4px 0; }
+.tiptap ul { list-style: disc; }
+.tiptap ol { list-style: decimal; }
+.tiptap a { color: #2a7f62; text-decoration: underline; }
+.tiptap img { max-width: 100%; border-radius: 8px; }
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); color: var(--text-secondary); float: left; height: 0; pointer-events: none;
+}
+
+.slide-in { animation: slide-in .22s ease-out; }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.fade-in { animation: fade-in .15s ease-out; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+mark { background: color-mix(in srgb, var(--label-6) 80%, transparent); color: #1F2A23; border-radius: 3px; padding: 0 1px; }
+
+[data-drop-active="true"] { outline: 2px dashed var(--accent-primary-strong); outline-offset: -6px; }
+
+/* Resizable pane borders: an 8px hit area centred on the 1px border; a mint line shows on hover / drag. */
+.resize-handle {
+  position: absolute; top: 0; bottom: 0; width: 8px; z-index: 20; cursor: col-resize; touch-action: none;
+  --wails-draggable: no-drag;
+}
+.resize-handle::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%);
+  background: transparent; transition: background .12s .08s;
+}
+.resize-handle:hover::after, .resize-handle:focus-visible::after, .resize-handle[data-dragging="true"]::after {
+  background: var(--accent-primary-strong);
+}
+.resize-handle:focus-visible { outline: none; }
+/* While dragging, iframes (HTML mail) and text must not capture the pointer. */
+body.resizing, body.resizing * { user-select: none !important; }
+body.resizing iframe { pointer-events: none; }
