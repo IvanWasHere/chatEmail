@@ -8,6 +8,7 @@ import {
 import { Modal } from './Modal'
 import { LABEL_SWATCHES } from '../lib/format'
 import { SHORTCUTS } from '../hooks/shortcuts'
+import logo from '../assets/logo.png'
 
 const TABS = [
   { id: 'accounts', label: 'Accounts' },
@@ -165,7 +166,7 @@ function AccountsTab() {
       <details className="card p-4">
         <summary className="cursor-pointer text-[13px] font-medium">OAuth app registration (Gmail / Microsoft sign-in)</summary>
         <p className="text-[12px] text-[var(--text-secondary)] mt-2">
-          Browser sign-in needs an OAuth client registered for your MintMail build (Google Cloud "Desktop app" client; Microsoft Entra
+          Browser sign-in needs an OAuth client registered for your chatMail build (Google Cloud "Desktop app" client; Microsoft Entra
           "public client" with IMAP.AccessAsUser.All and SMTP.Send). Without one, use an app password.
         </p>
         <div className="grid gap-2 mt-3">
@@ -336,8 +337,8 @@ function AboutTab() {
   useEffect(() => { void SettingsApi.Info().then(setInfo) }, [])
   return (
     <div className="text-center py-6">
-      <div className="text-5xl">🌿</div>
-      <div className="text-[18px] font-semibold mt-2">MintMail</div>
+      <img src={logo} alt="" className="w-20 h-20 mx-auto" />
+      <div className="text-[18px] font-semibold mt-2">chatMail</div>
       <div className="text-[var(--text-secondary)] text-[13px]">Version {info?.version} · {info?.platform}</div>
       <p className="text-[13px] mt-4 max-w-[380px] mx-auto">A calm, conversation-first email client. No telemetry; your mail only travels between this device and your own mail servers.</p>
       <div className="text-[12px] text-[var(--text-secondary)] mt-4 selectable">{info?.messages} messages indexed · {info?.dataDir}</div>

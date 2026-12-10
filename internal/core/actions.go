@@ -5,7 +5,7 @@ import (
 
 	"github.com/emersion/go-imap"
 
-	"mintmail/internal/store"
+	"chatmail/internal/store"
 )
 
 // Local state changes apply immediately; the matching server change runs in the background.

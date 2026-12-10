@@ -11,8 +11,8 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/store"
 )
 
 type notifier struct {

@@ -1,13 +1,15 @@
-# 🌿 MintMail
+<p align="center"><img src="build/appicon.png" width="128" alt="chatMail icon"></p>
 
-**A calm, conversation-first desktop email client.** MintMail groups every exchange between you and the people you
+# chatMail
+
+**A calm, conversation-first desktop email client.** chatMail groups every exchange between you and the people you
 write with into a single chat-style thread. Your messages and theirs alternate as bubbles, and attachments appear
 inline, the way they do in a messaging app.
 
 Built with **Wails v2** (Go backend + native webview) and **React + TypeScript**. It ships as a small native binary
 for macOS, Windows and Linux. Product spec: [`plan.md`](plan.md).
 
-![MintMail chat view](docs/screenshots/03-chat-view.jpg)
+![chatMail chat view](docs/screenshots/03-chat-view.jpg)
 
 ---
 
@@ -47,7 +49,7 @@ for macOS, Windows and Linux. Product spec: [`plan.md`](plan.md).
 ```sh
 # prerequisites: Go 1.25+, Node 20+, Wails CLI v2 (go install github.com/wailsapp/wails/v2/cmd/wails@latest)
 wails dev                # live development (native window + http://localhost:34115)
-wails build              # production app → build/bin/MintMail.app (.exe on Windows)
+wails build              # production app → build/bin/chatMail.app (.exe on Windows)
 go test ./internal/...   # backend tests
 ```
 
@@ -61,7 +63,7 @@ You don't need a mail account to try it. On the welcome screen, choose **Explore
 
 ![Welcome screen](docs/screenshots/01-welcome.jpg)
 
-On first launch MintMail opens on a welcome screen with two choices:
+On first launch chatMail opens on a welcome screen with two choices:
 
 - **Connect your first account** opens the account setup wizard.
 - **Explore with demo data** creates a local demo account with sample conversations, attachments, labels and a
@@ -81,11 +83,11 @@ On first launch MintMail opens on a welcome screen with two choices:
 - **Test connection** logs in to both IMAP and SMTP without saving anything, so you can check the settings first.
 - **Connect** validates the account again and stores the credentials, then starts a background sync of the last
   30 days. A progress bar under the account in the sidebar shows how many messages have been fetched.
-- **TLS is always used.** Ports 993 and 465 use implicit TLS; 143 and 587 use STARTTLS. MintMail refuses to send
+- **TLS is always used.** Ports 993 and 465 use implicit TLS; 143 and 587 use STARTTLS. chatMail refuses to send
   credentials over a connection that can't be encrypted.
 - **Credentials never touch disk in plaintext.** Passwords and OAuth refresh tokens go into the OS secret store:
   macOS Keychain, Windows Credential Manager, or libsecret on Linux.
-- **Browser sign-in** uses OAuth2 with PKCE: your browser opens and MintMail listens on a local loopback address
+- **Browser sign-in** uses OAuth2 with PKCE: your browser opens and chatMail listens on a local loopback address
   for the redirect. It needs an OAuth client ID for your build (see [Settings → Accounts](#19-settings-reference)).
   Until one is configured, the option is greyed out and app passwords work instead.
 - **Up to 5 accounts.** Each one automatically gets a pastel colour from a fixed palette of six, and that colour
@@ -108,7 +110,7 @@ The left sidebar organises your mail:
 - The footer has **Settings**, **Sync now** (forces an immediate check on every account) and a Do Not Disturb
   indicator when DND is on.
 
-New mail arrives in real time using IMAP IDLE. On servers without IDLE, MintMail checks every 60 seconds. If the
+New mail arrives in real time using IMAP IDLE. On servers without IDLE, chatMail checks every 60 seconds. If the
 network drops, it reconnects automatically with increasing back-off.
 
 ### 3. Conversation list
@@ -140,7 +142,7 @@ traditional mail client. A toast offers **Undo**.
 
 ### 4. Chat conversation view
 
-This is the heart of MintMail. Selecting a conversation shows it as a chat:
+This is the heart of chatMail. Selecting a conversation shows it as a chat:
 
 - **Their messages** are left-aligned in coral; **your messages** are right-aligned in mint.
 - A **date chip** (e.g. `Wed, Dec 9 · 07:12 PM`) appears between bubbles whenever more than an hour passes.
@@ -175,7 +177,7 @@ Each bubble has a **⋯ menu** on hover:
 - **Show as plain text / Show original formatting** switches between the chat-style text and the full HTML.
 - **Mark as unread / Mark as read** for that single message.
 - **Split conversation from here** (see [§11](#11-merging-and-splitting-conversations)).
-- **Remove from MintMail** deletes that one message locally.
+- **Remove from chatMail** deletes that one message locally.
 
 ### 5. HTML email and privacy
 
@@ -191,7 +193,7 @@ Each bubble has a **⋯ menu** on hover:
   them for that message. You can turn on automatic loading in Settings.
 - **Inline images** embedded in the email itself (`cid:` images) always display, because they don't contact
   anyone.
-- **Links** open in your default browser, never inside MintMail.
+- **Links** open in your default browser, never inside chatMail.
 
 ### 6. Attachments
 
@@ -239,7 +241,7 @@ them, and your choice is remembered.
   editing, or ✕ to discard it. The conversation list shows "Draft ·" and the Drafts view lists it. Drafts not tied
   to a conversation appear at the top of the Drafts view.
 - **Schedule send:** the ▾ next to Send offers *In 1 hour*, *Tomorrow morning*, *Monday morning* or a custom date and
-  time. A scheduled message shows as a dashed bubble reading "Scheduled for …", with **Cancel**. MintMail's
+  time. A scheduled message shows as a dashed bubble reading "Scheduled for …", with **Cancel**. chatMail's
   background scheduler sends it at the chosen time, even if you've been offline in between.
 - **Reliable sending:** if a send fails, the message is queued and retried up to 3 times, with increasing waits.
   If you're offline, it waits and sends when the connection returns, without using up retries. Messages that are
@@ -277,7 +279,7 @@ Every change appears instantly; the matching server update runs in the backgroun
 
 ### 11. Merging and splitting conversations
 
-MintMail groups messages into conversations in three steps (PRD §5.1):
+chatMail groups messages into conversations in three steps (PRD §5.1):
 
 1. **Header chaining:** messages linked by `In-Reply-To` or `References` belong together, even if they arrive out
    of order.
@@ -324,14 +326,14 @@ MintMail groups messages into conversations in three steps (PRD §5.1):
 ![Notification settings](docs/screenshots/18-settings-notifications.jpg)
 
 - **Native OS notifications** for new incoming mail show the sender, subject and a one-line snippet. Clicking one
-  brings MintMail forward and opens that conversation.
+  brings chatMail forward and opens that conversation.
 - **Grouping:** several messages from the same conversation within 5 minutes collapse into one notification
   (e.g. "Maya Rivera · 3 new messages") instead of stacking up.
 - **Do Not Disturb:** turn it on indefinitely, for 1 hour (button or command palette), or on a daily
   **quiet-hours** schedule (e.g. 22:00–07:00, including windows that cross midnight).
 - **Per-account toggles** decide which accounts can notify you.
 - **Unread badge:** the macOS dock icon shows the total unread count. On Windows and Linux the count appears in the
-  window title, e.g. `MintMail (4)`.
+  window title, e.g. `chatMail (4)`.
 - No notifications are shown during an account's initial sync, so connecting an account doesn't flood you.
 
 ### 15. Keyboard shortcuts
@@ -404,8 +406,8 @@ Open with the ⚙ button, **⌘/Ctrl + ,** or the command palette. The dialog ha
 - **Add account**.
 - **OAuth app registration:** enter the Google client ID and secret (a "Desktop app" client) and/or the Microsoft
   client ID (a public client with `IMAP.AccessAsUser.All` and `SMTP.Send`) to enable browser sign-in. These can also
-  be supplied with the `MINTMAIL_GOOGLE_CLIENT_ID`, `MINTMAIL_GOOGLE_CLIENT_SECRET` and
-  `MINTMAIL_MICROSOFT_CLIENT_ID` environment variables.
+  be supplied with the `CHATMAIL_GOOGLE_CLIENT_ID`, `CHATMAIL_GOOGLE_CLIENT_SECRET` and
+  `CHATMAIL_MICROSOFT_CLIENT_ID` environment variables.
 
 **General**
 
@@ -454,9 +456,9 @@ TipTap, i18next                         core:  sync (IMAP IDLE) · threading · 
           │ send:result, draft:saved, …        store: SQLite + FTS5     secrets: OS keychain
 ```
 
-- **Storage:** a single SQLite database (`mintmail.db`, pure-Go driver, no CGO) with an FTS5 full-text index,
-  in the OS app-data folder (`~/Library/Application Support/MintMail` on macOS). Attachments are cached in
-  `attachments/`; draft files are kept in `drafts/`. Set `MINTMAIL_DATA_DIR` to use a different folder.
+- **Storage:** a single SQLite database (`chatmail.db`, pure-Go driver, no CGO) with an FTS5 full-text index,
+  in the OS app-data folder (`~/Library/Application Support/chatMail` on macOS). Attachments are cached in
+  `attachments/`; draft files are kept in `drafts/`. Set `CHATMAIL_DATA_DIR` to use a different folder.
 - **Sync:** each account has its own loop that syncs INBOX and Sent, then waits with IMAP IDLE (falling back to
   60-second polling) and repeats. It only fetches UIDs it hasn't seen, and handles a server resetting its UIDs
   (UIDVALIDITY changes).
@@ -481,12 +483,14 @@ TipTap, i18next                         core:  sync (IMAP IDLE) · threading · 
 | `frontend/src/hooks/shortcuts.ts` | Keyboard shortcut definitions and handling |
 | `frontend/src/locales/en.json` | String catalogue for translations |
 | `docs/screenshots` | Images used in this README |
+| `email-icon.png` | Source artwork for the app icon |
+| `build/appicon.png`, `build/windows/icon.ico` | App icon (macOS/Linux/Windows) generated from `email-icon.png`: outer white made transparent, trimmed, centred on a 1024px canvas. Wails builds the macOS `.icns` from `appicon.png`. |
 
 ## Development
 
 - `wails dev` runs the app with hot reload. The same UI is reachable at `http://localhost:34115` in a browser,
   with the Go bindings working.
-- `MINTMAIL_DATA_DIR=/tmp/mm wails dev` gives you a throwaway database. Add the demo account from the welcome screen.
+- `CHATMAIL_DATA_DIR=/tmp/mm wails dev` gives you a throwaway database. Add the demo account from the welcome screen.
 - `go test ./internal/...` covers threading (header chaining, fallback grouping, out-of-order arrival, merge and
   split), building and parsing MIME round-trips, quote splitting, HTML sanitizing, search, demo send/reply, and the
   DND schedule.
@@ -497,7 +501,7 @@ TipTap, i18next                         core:  sync (IMAP IDLE) · threading · 
 
 - **OAuth needs your own app registration.** Without one, Gmail and Microsoft accounts use app passwords.
 - **Sync scope** is INBOX and Sent. **Labels** are stored locally and not pushed to the server.
-- **Undoing archive, trash or spam** restores the conversation in MintMail only. Without the UIDPLUS extension
+- **Undoing archive, trash or spam** restores the conversation in chatMail only. Without the UIDPLUS extension
   the moved message's new location on the server isn't known.
 - **Drafts** are stored locally rather than in the server's Drafts folder.
 - **Notifications on macOS** need a signed app bundle. The **unread badge** is a dock badge on macOS and the window

@@ -10,14 +10,14 @@ import (
 	"strings"
 	"time"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/store"
 )
 
 // The demo account lets people (and developers, per PRD §13 "frontend can mock via dev fixtures")
-// explore MintMail without connecting a real mailbox. It never touches the network.
+// explore chatMail without connecting a real mailbox. It never touches the network.
 
-const demoEmail = "you@mintmail.example"
+const demoEmail = "you@chatmail.example"
 
 func (c *Core) AddDemoAccount() (store.Account, error) {
 	if err := c.checkLimit(demoEmail); err != nil {
@@ -25,7 +25,7 @@ func (c *Core) AddDemoAccount() (store.Account, error) {
 	}
 	a := store.Account{
 		Provider: "demo", AuthType: "none", EmailAddress: demoEmail, DisplayName: "You (demo)",
-		Color: c.nextColor(), Notify: true, Signature: "<p>— Sent from MintMail 🌿</p>",
+		Color: c.nextColor(), Notify: true, Signature: "<p>— Sent from chatMail 🌿</p>",
 	}
 	if err := c.Store.InsertAccount(&a); err != nil {
 		return a, err
@@ -150,7 +150,7 @@ func (c *Core) seedDemo(a store.Account) error {
 				subj = "Re: " + subj
 			}
 			p := &mailx.Parsed{
-				MessageID: fmt.Sprintf("demo-%d-%d@mintmail.example", ti, i), InReplyTo: prevID, References: append([]string{}, refs...),
+				MessageID: fmt.Sprintf("demo-%d-%d@chatmail.example", ti, i), InReplyTo: prevID, References: append([]string{}, refs...),
 				From: dm.from, To: dm.to, Cc: dm.cc, Subject: subj, Date: time.Now().Add(-dm.ago), Text: dm.text, HTML: dm.html,
 				Attachments: dm.atts,
 			}
@@ -186,7 +186,7 @@ func (c *Core) demoAutoReply(a store.Account, inReplyTo, convID string) {
 		subj = "Re: " + subj
 	}
 	p := &mailx.Parsed{
-		MessageID: fmt.Sprintf("demo-reply-%d@mintmail.example", time.Now().UnixNano()), InReplyTo: inReplyTo,
+		MessageID: fmt.Sprintf("demo-reply-%d@chatmail.example", time.Now().UnixNano()), InReplyTo: inReplyTo,
 		References: []string{inReplyTo}, From: from, To: []mailx.Address{{Email: demoEmail}}, Subject: subj, Date: time.Now(),
 		Text: demoReplies[time.Now().Second()%len(demoReplies)],
 	}

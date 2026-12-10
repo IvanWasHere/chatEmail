@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle2, KeyRound, Loader2, Server, Sparkles } from 'lu
 import { useApp } from '../store/app'
 import { Accounts, SettingsApi, asAccountInput, errMsg, type NewAccountInput } from '../lib/api'
 import { Modal } from './Modal'
+import logo from '../assets/logo.png'
 
 type Provider = 'gmail' | 'microsoft' | 'imap'
 
@@ -109,7 +110,7 @@ function Wizard({ onDone, onCancel }: { onDone: () => void; onCancel?: () => voi
       )}
       {auth === 'oauth' && (
         <p className="text-[12px] text-[var(--text-secondary)]">
-          Your browser will open to sign in. MintMail stores only a refresh token, in your system keychain.
+          Your browser will open to sign in. chatMail stores only a refresh token, in your system keychain.
         </p>
       )}
 
@@ -161,8 +162,8 @@ export function Welcome() {
         <div className="card w-[480px] max-w-full overflow-hidden">
           {!wizard ? (
             <div className="p-8 text-center">
-              <div className="text-5xl mb-3">🌿</div>
-              <h1 className="text-[22px] font-semibold">{t('welcome.title', 'Welcome to MintMail')}</h1>
+              <img src={logo} alt="" className="w-20 h-20 mx-auto mb-3" />
+              <h1 className="text-[22px] font-semibold">{t('welcome.title', 'Welcome to chatMail')}</h1>
               <p className="text-[var(--text-secondary)] mt-2 mb-6">{t('welcome.body', 'Email that reads like a conversation. Calm, contextual, continuous.')}</p>
               <button className="btn btn-primary w-full justify-center py-2.5" onClick={() => setWizard(true)}>
                 {t('welcome.connect', 'Connect your first account')}
@@ -170,7 +171,7 @@ export function Welcome() {
               <button className="btn btn-ghost w-full justify-center mt-2 text-[var(--text-secondary)]" onClick={demo} disabled={busy}>
                 {busy && <Loader2 size={13} className="animate-spin" />} {t('welcome.demo', 'Explore with demo data')}
               </button>
-              <p className="text-[11px] text-[var(--text-secondary)] mt-6">Your mail stays on this device. MintMail talks only to your own mail servers.</p>
+              <p className="text-[11px] text-[var(--text-secondary)] mt-6">Your mail stays on this device. chatMail talks only to your own mail servers.</p>
             </div>
           ) : (
             <>

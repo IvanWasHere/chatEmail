@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync"
 
-	"mintmail/internal/mailx"
+	"chatmail/internal/mailx"
 )
 
 var cacheMu sync.Mutex

@@ -11,9 +11,9 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options/mac"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"mintmail/internal/api"
-	"mintmail/internal/core"
-	"mintmail/internal/store"
+	"chatmail/internal/api"
+	"chatmail/internal/core"
+	"chatmail/internal/store"
 )
 
 //go:embed all:frontend/dist
@@ -32,7 +32,7 @@ func main() {
 	c := core.New(st)
 
 	err = wails.Run(&options.App{
-		Title:     "MintMail",
+		Title:     "chatMail",
 		Width:     1360,
 		Height:    860,
 		MinWidth:  980,
@@ -49,7 +49,7 @@ func main() {
 		Bind: api.Services(c),
 		Mac: &mac.Options{
 			TitleBar: mac.TitleBarHiddenInset(),
-			About:    &mac.AboutInfo{Title: "MintMail", Message: "A calm, conversation-first email client."},
+			About:    &mac.AboutInfo{Title: "chatMail", Message: "A calm, conversation-first email client."},
 		},
 	})
 	if err != nil {

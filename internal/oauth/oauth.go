@@ -15,8 +15,8 @@ import (
 	"golang.org/x/oauth2"
 )
 
-// ClientConfig is the app registration supplied by whoever builds MintMail
-// (Settings → Accounts, or the MINTMAIL_*_CLIENT_ID environment variables).
+// ClientConfig is the app registration supplied by whoever builds chatMail
+// (Settings → Accounts, or the CHATMAIL_*_CLIENT_ID environment variables).
 type ClientConfig struct {
 	ClientID     string
 	ClientSecret string // Google "installed app" secrets are not confidential; Microsoft public clients have none.
@@ -92,7 +92,7 @@ func Authorize(ctx context.Context, provider string, cc ClientConfig, loginHint 
 		q := r.URL.Query()
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		if e := q.Get("error"); e != "" {
-			fmt.Fprint(w, page("Sign-in was cancelled", "You can close this tab and return to MintMail."))
+			fmt.Fprint(w, page("Sign-in was cancelled", "You can close this tab and return to chatMail."))
 			resCh <- result{err: fmt.Errorf("authorization failed: %s", e)}
 			return
 		}
@@ -101,7 +101,7 @@ func Authorize(ctx context.Context, provider string, cc ClientConfig, loginHint 
 			resCh <- result{err: errors.New("state mismatch")}
 			return
 		}
-		fmt.Fprint(w, page("You're signed in 🌿", "You can close this tab and return to MintMail."))
+		fmt.Fprint(w, page("You're signed in 🌿", "You can close this tab and return to chatMail."))
 		resCh <- result{code: q.Get("code")}
 	})}
 	go func() { _ = srv.Serve(ln) }()
@@ -136,6 +136,6 @@ func AccessToken(ctx context.Context, provider string, cc ClientConfig, refreshT
 }
 
 func page(title, body string) string {
-	return `<!doctype html><meta charset="utf-8"><title>MintMail</title><body style="font-family:-apple-system,Segoe UI,Inter,sans-serif;background:#F7FBF8;color:#2E3A33;display:grid;place-items:center;height:100vh;margin:0"><div style="background:#fff;border:1px solid #E0EBE3;border-radius:16px;padding:32px 40px;text-align:center"><h2 style="margin:0 0 8px">` +
+	return `<!doctype html><meta charset="utf-8"><title>chatMail</title><body style="font-family:-apple-system,Segoe UI,Inter,sans-serif;background:#F7FBF8;color:#2E3A33;display:grid;place-items:center;height:100vh;margin:0"><div style="background:#fff;border:1px solid #E0EBE3;border-radius:16px;padding:32px 40px;text-align:center"><h2 style="margin:0 0 8px">` +
 		title + `</h2><p style="color:#6B7A72;margin:0">` + body + `</p></div></body>`
 }

@@ -9,10 +9,10 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/oauth"
-	"mintmail/internal/secrets"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/oauth"
+	"chatmail/internal/secrets"
+	"chatmail/internal/store"
 )
 
 // AccountColors is the fixed palette of 6 pastel account accents (PRD §6.1).
@@ -113,7 +113,7 @@ func (c *Core) nextColor() string {
 func (c *Core) checkLimit(email string) error {
 	accs, _ := c.Store.ListAccounts()
 	if len(accs) >= MaxAccounts {
-		return errors.New("MintMail supports up to 5 accounts")
+		return errors.New("chatMail supports up to 5 accounts")
 	}
 	for _, a := range accs {
 		if strings.EqualFold(a.EmailAddress, email) {

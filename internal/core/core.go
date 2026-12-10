@@ -1,4 +1,4 @@
-// Package core is MintMail's application layer: sync orchestration, threading, sending,
+// Package core is chatMail's application layer: sync orchestration, threading, sending,
 // notifications and the attachment cache. The api package exposes it to the frontend.
 package core
 
@@ -12,10 +12,10 @@ import (
 	"sync"
 	"time"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/oauth"
-	"mintmail/internal/secrets"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/oauth"
+	"chatmail/internal/secrets"
+	"chatmail/internal/store"
 )
 
 // Settings are global preferences, persisted as one JSON document.
@@ -188,13 +188,13 @@ func (c *Core) oauthClient(provider string) oauth.ClientConfig {
 	case "gmail":
 		id, sec := s.GoogleClientID, s.GoogleClientSecret
 		if id == "" {
-			id, sec = os.Getenv("MINTMAIL_GOOGLE_CLIENT_ID"), os.Getenv("MINTMAIL_GOOGLE_CLIENT_SECRET")
+			id, sec = os.Getenv("CHATMAIL_GOOGLE_CLIENT_ID"), os.Getenv("CHATMAIL_GOOGLE_CLIENT_SECRET")
 		}
 		return oauth.ClientConfig{ClientID: id, ClientSecret: sec}
 	case "microsoft":
 		id := s.MicrosoftClientID
 		if id == "" {
-			id = os.Getenv("MINTMAIL_MICROSOFT_CLIENT_ID")
+			id = os.Getenv("CHATMAIL_MICROSOFT_CLIENT_ID")
 		}
 		return oauth.ClientConfig{ClientID: id}
 	}

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/store"
 )
 
 type ingestOpts struct {

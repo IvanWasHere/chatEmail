@@ -10,8 +10,8 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"mintmail/internal/core"
-	"mintmail/internal/store"
+	"chatmail/internal/core"
+	"chatmail/internal/store"
 )
 
 type base struct{ c *core.Core }

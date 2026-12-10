@@ -158,7 +158,7 @@ export function Bubble({ m, group, showSender, isLastOutbound }: { m: Message; g
           </MenuItem>
         )}
         <MenuItem icon={<Scissors size={14} />} onClick={() => { setMenu(null); void split() }}>Split conversation from here</MenuItem>
-        <MenuItem icon={<Trash2 size={14} />} danger onClick={() => { setMenu(null); void remove() }}>Remove from MintMail</MenuItem>
+        <MenuItem icon={<Trash2 size={14} />} danger onClick={() => { setMenu(null); void remove() }}>Remove from chatMail</MenuItem>
       </Popover>
     </div>
   )

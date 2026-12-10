@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 // In `wails dev`, requests go to Vite first and only reach the Go AssetServer handler on 404.
 // Vite's SPA fallback would answer /att/* with index.html, so 404 those paths explicitly.
 const backendPaths = (): Plugin => ({
-  name: 'mintmail-backend-paths',
+  name: 'chatmail-backend-paths',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
       if (req.url?.startsWith('/att/') || req.url?.startsWith('/draft-att')) {

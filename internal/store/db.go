@@ -175,16 +175,23 @@ CREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(
 );
 `
 
-// AppDataDir returns the per-OS application data directory for MintMail.
+// AppDataDir returns the per-OS application data directory for chatMail.
 func AppDataDir() (string, error) {
-	if d := os.Getenv("MINTMAIL_DATA_DIR"); d != "" {
+	if d := os.Getenv("CHATMAIL_DATA_DIR"); d != "" {
 		return d, os.MkdirAll(d, 0o700)
 	}
 	base, err := os.UserConfigDir() // ~/Library/Application Support, %AppData%, ~/.config
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(base, "MintMail")
+	dir := filepath.Join(base, "chatMail")
+	// One-time migration: the app was previously called MintMail.
+	legacy := filepath.Join(base, "MintMail")
+	if _, err := os.Stat(dir); os.IsNotExist(err) {
+		if fi, err := os.Stat(legacy); err == nil && fi.IsDir() {
+			_ = os.Rename(legacy, dir)
+		}
+	}
 	return dir, os.MkdirAll(dir, 0o700)
 }
 
@@ -192,7 +199,8 @@ func Open(dir string) (*Store, error) {
 	if err := os.MkdirAll(filepath.Join(dir, "attachments"), 0o700); err != nil {
 		return nil, err
 	}
-	dsn := "file:" + filepath.Join(dir, "mintmail.db") +
+	migrateLegacyDB(dir)
+	dsn := "file:" + filepath.Join(dir, "chatmail.db") +
 		"?_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)&_pragma=synchronous(NORMAL)"
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {
@@ -204,6 +212,24 @@ func Open(dir string) (*Store, error) {
 		return nil, fmt.Errorf("migrate: %w", err)
 	}
 	return &Store{DB: db, Dir: dir}, nil
+}
+
+// migrateLegacyDB renames a database created under the app's former name (MintMail),
+// together with its WAL side files, unless a chatmail.db already exists.
+func migrateLegacyDB(dir string) {
+	cur := filepath.Join(dir, "chatmail.db")
+	old := filepath.Join(dir, "mintmail.db")
+	if _, err := os.Stat(cur); !os.IsNotExist(err) {
+		return
+	}
+	if _, err := os.Stat(old); err != nil {
+		return
+	}
+	for _, suffix := range []string{"", "-wal", "-shm"} {
+		if _, err := os.Stat(old + suffix); err == nil {
+			_ = os.Rename(old+suffix, cur+suffix)
+		}
+	}
 }
 
 func (s *Store) Close() error { return s.DB.Close() }

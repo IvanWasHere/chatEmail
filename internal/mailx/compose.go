@@ -74,7 +74,7 @@ func wrapID(id string) string {
 
 // Build renders an outgoing message to RFC 822 bytes and returns its Message-ID (without brackets).
 func Build(o Outgoing) ([]byte, string, error) {
-	domain := "mintmail.local"
+	domain := "chatmail.local"
 	if _, d, ok := strings.Cut(o.From.Email, "@"); ok {
 		domain = d
 	}
@@ -106,7 +106,7 @@ func Build(o Outgoing) ([]byte, string, error) {
 		h.Set("Disposition-Notification-To", o.From.Email)
 	}
 	h.Set("MIME-Version", "1.0")
-	h.Set("X-Mailer", "MintMail")
+	h.Set("X-Mailer", "chatMail")
 
 	htmlBody, images := extractInlineImages(o.HTML, domain)
 

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/store"
 )
 
 // ReplyContext pre-fills a draft for reply / replyAll / forward of a message.
@@ -151,7 +151,7 @@ h1{font-size:18px;margin:0}.meta{color:#6B7A72;font-size:12px;margin:4px 0 24px}
 		b.WriteString(`</div></div>`)
 	}
 	b.WriteString(`<script>window.onload=()=>setTimeout(()=>window.print(),300)</script></body></html>`)
-	dir := filepath.Join(os.TempDir(), "mintmail-print")
+	dir := filepath.Join(os.TempDir(), "chatmail-print")
 	_ = os.MkdirAll(dir, 0o700)
 	path := filepath.Join(dir, convID+".html")
 	if err := os.WriteFile(path, []byte(b.String()), 0o600); err != nil {

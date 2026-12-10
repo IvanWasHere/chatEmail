@@ -28,6 +28,6 @@ export const useLayout = create<LayoutState>()(
       setWidth: (pane, w) => set(s => ({ widths: { ...s.widths, [pane]: clamp(pane, w) } })),
       reset: pane => set(s => ({ widths: { ...s.widths, [pane]: PANE_LIMITS[pane].def } })),
     }),
-    { name: 'mintmail.layout' },
+    { name: 'chatmail.layout' },
   ),
 )

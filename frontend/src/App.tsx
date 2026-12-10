@@ -52,7 +52,7 @@ function useBackendEvents() {
       EventsOn('notification:open', (convId: string) => { if (convId) void s().select(convId) }),
       EventsOn('badge', (n: number) => {
         s().set({ unreadTotal: n })
-        SettingsApi.SetTitle(n > 0 ? `MintMail (${n})` : 'MintMail')
+        SettingsApi.SetTitle(n > 0 ? `chatMail (${n})` : 'chatMail')
       }),
       EventsOn('error', (msg: string) => s().toast(msg, 'error')),
     ]

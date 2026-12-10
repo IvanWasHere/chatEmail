@@ -9,7 +9,10 @@ import (
 	"github.com/zalando/go-keyring"
 )
 
-const service = "MintMail"
+const service = "chatMail"
+
+// legacyService is the keychain service used before the app was renamed from MintMail.
+const legacyService = "MintMail"
 
 type Secret struct {
 	Password     string `json:"password,omitempty"`
@@ -30,7 +33,15 @@ func Load(accountID string) (Secret, error) {
 	var s Secret
 	v, err := keyring.Get(service, accountID)
 	if errors.Is(err, keyring.ErrNotFound) {
-		return s, ErrNotFound
+		// Move credentials saved under the old app name to the new one on first use.
+		old, lerr := keyring.Get(legacyService, accountID)
+		if lerr != nil {
+			return s, ErrNotFound
+		}
+		if keyring.Set(service, accountID, old) == nil {
+			_ = keyring.Delete(legacyService, accountID)
+		}
+		v, err = old, nil
 	}
 	if err != nil {
 		return s, err
@@ -39,6 +50,7 @@ func Load(accountID string) (Secret, error) {
 }
 
 func Delete(accountID string) error {
+	_ = keyring.Delete(legacyService, accountID) // never-migrated leftovers
 	err := keyring.Delete(service, accountID)
 	if errors.Is(err, keyring.ErrNotFound) {
 		return nil

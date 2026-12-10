@@ -10,8 +10,8 @@ import (
 
 	"github.com/emersion/go-imap"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/store"
 )
 
 // runner owns the long-lived sync loop of one account.

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"mintmail/internal/mailx"
-	"mintmail/internal/store"
+	"chatmail/internal/mailx"
+	"chatmail/internal/store"
 )
 
 func newTestCore(t *testing.T) *Core {

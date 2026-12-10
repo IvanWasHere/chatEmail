@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  Archive, ChevronDown, ChevronRight, FileEdit, Inbox, Loader2, Mail, PenSquare, RefreshCw, Send, Settings,
+  Archive, ChevronDown, ChevronRight, FileEdit, Inbox, Loader2, PenSquare, RefreshCw, Send, Settings,
   ShieldAlert, Star, Tag, Trash2, Users, WifiOff, AlertTriangle, BellOff,
 } from 'lucide-react'
 import { useApp, type ViewKey } from '../store/app'
 import { Accounts } from '../lib/api'
 import { useLayout } from '../store/layout'
 import { ResizeHandle } from './ResizeHandle'
+import logo from '../assets/logo.png'
 import type { Label } from '../lib/api'
 
 function NavItem({ icon, label, active, count, onClick, color, indent = 0 }: {
@@ -165,7 +166,7 @@ export function Sidebar() {
           </button>
         )}
         <div className="flex-1" />
-        <span className="text-[11px] text-[var(--text-secondary)] flex items-center gap-1"><Mail size={12} /> MintMail</span>
+        <span className="text-[11px] text-[var(--text-secondary)] flex items-center gap-1"><img src={logo} alt="" className="w-4 h-4" /> chatMail</span>
       </div>
     </aside>
   )

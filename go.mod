@@ -1,4 +1,4 @@
-module mintmail
+module chatmail
 
 go 1.26.0
 
