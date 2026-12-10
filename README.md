@@ -95,6 +95,9 @@ On first launch chatMail opens on a welcome screen with two choices:
 
 ### 2. Unified Inbox and sidebar
 
+A slim **top bar** runs across the whole window, above every pane. It holds the [global search](#12-global-search)
+and doubles as the window's drag area (on macOS it leaves room for the traffic-light buttons).
+
 The left sidebar organises your mail:
 
 - **Compose** starts a new message.
@@ -296,7 +299,10 @@ chatMail groups messages into conversations in three steps (PRD §5.1):
 
 ![Search results](docs/screenshots/12-search.jpg)
 
-- The search bar sits at the top of the list; press **`/`** to jump to it from anywhere.
+- The search bar sits in the **top bar, above all panes**, so it's always visible, even on the Contacts screen or with
+  the composer open. Press **`/`** to jump to it from anywhere.
+- Results replace the conversation list, under a **Search** heading. Starting a search from Contacts switches back
+  to mail so you can see them.
 - It searches **subjects, message text, sender names and addresses, attachment filenames and contacts**, using
   SQLite FTS5 full-text search. Typing a word prefix finds whole words, and results appear as you type (the
   query time is shown, typically a few milliseconds).
@@ -304,14 +310,14 @@ chatMail groups messages into conversations in three steps (PRD §5.1):
   **Attachments** (with an *Open* button) and **Contacts**. Each group shows its top 5 with **Show all**.
 - **Filter chips:** account, label, date range (past week, month or year), **Has attachment** and **From…**.
   Filters work without any search text too, e.g. "everything with an attachment from Priya".
-- Clicking a result opens it alongside the results. **Esc** or ✕ clears the search.
+- Clicking a result opens it alongside the results. **Esc** or ✕ clears the search and the filters.
 
 ### 13. Contacts
 
 ![Contacts](docs/screenshots/14-contacts.jpg)
 
 - **Built automatically** from the From, To and Cc fields of your mail. You can also add contacts by hand (**+**).
-- **Search** by name or email.
+- **Filter** the contact list by name or email (the box above the list; the top-bar search covers contacts too).
 - **Contact detail** shows the number of messages exchanged, when you last heard from them, how many attachments
   they've sent you, editable **notes**, every **conversation** with them, and a gallery of **every attachment**
   they've sent you.
@@ -518,11 +524,25 @@ The workflow runs these jobs in order:
    | Windows | `chatMail-<ver>-windows-amd64-setup.exe` (NSIS installer that fetches WebView2 if needed) and a portable `chatMail-<ver>-windows-amd64.exe` |
    | Linux (Ubuntu 24.04) | `chatMail-<ver>-linux-amd64.tar.gz` with the binary, icon, `.desktop` file and install notes. Needs WebKitGTK 4.1 |
 
-3. **Release:** collects the files, adds `SHA256SUMS.txt`, and creates the GitHub Release with notes generated from
-   the commits since the last tag.
+3. **Release:** collects the files from all three platforms, adds `SHA256SUMS.txt`, and creates the GitHub Release
+   with notes generated from the commits since the last tag. If a release for the tag **already exists** (for
+   example you drafted it in the GitHub UI, which also pushes the tag, or the job is being re-run), the files are
+   uploaded to that release instead, replacing any with the same name.
 
-Running it from **Actions → Release → Run workflow** does the same builds but only uploads them as workflow
-artifacts (kept for 14 days), without creating a release.
+Every release therefore carries ready-to-run apps for all three platforms:
+
+| Download | Platform |
+| --- | --- |
+| `chatMail-<ver>-macos-universal.zip` | macOS (Apple Silicon and Intel): unzip and drag `chatMail.app` to Applications |
+| `chatMail-<ver>-windows-amd64-setup.exe` | Windows 10/11 installer |
+| `chatMail-<ver>-windows-amd64.exe` | Windows portable, no install needed |
+| `chatMail-<ver>-linux-amd64.tar.gz` | Linux x86-64 (GTK 3 + WebKitGTK 4.1): run `./chatmail` |
+| `SHA256SUMS.txt` | Checksums for all of the above |
+
+**Manual runs.** **Actions → Release → Run workflow** with the *tag* field empty does the same builds but only
+uploads them as workflow artifacts (kept for 14 days), without creating a release. Enter an existing tag (e.g.
+`v0.2.0`) to build that tag and publish it to its release. Use this to fill in a release whose run failed:
+**Re-run jobs** replays the workflow file from the tagged commit, so it would hit the same failure.
 
 **macOS signing (optional).** Without the secrets below, the macOS app is unsigned, and users have to right-click →
 Open the first time. Adding these repository secrets turns on code signing, notarization and stapling:

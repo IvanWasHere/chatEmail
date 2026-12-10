@@ -13,6 +13,7 @@ import { SettingsModal } from './components/SettingsModal'
 import { CommandPalette } from './components/CommandPalette'
 import { ContactsList, ContactDetailView } from './components/ContactsView'
 import { Toasts } from './components/Toasts'
+import { TopBar } from './components/TopBar'
 
 /** Coalesces bursts of backend events (e.g. initial sync) into one refresh. */
 function debounced(fn: () => void, ms: number) {
@@ -92,6 +93,7 @@ export default function App() {
   useEffect(() => { void init() }, [init])
   const width = useWindowWidth()
   const panes = useLayout(s => s.widths)
+  const searching = useApp(s => s.searchText.trim() !== '')
 
   if (!ready) {
     return <div className="h-full grid place-items-center"><Loader2 className="animate-spin text-[var(--text-secondary)]" /></div>
@@ -101,9 +103,11 @@ export default function App() {
   }
   const modalComposer = settings?.composerMode === 'modal'
   // With the composer docked, keep the chat readable on narrower windows by hiding the list.
-  const hideList = !!composer && !modalComposer && width - panes.sidebar - panes.list - panes.composer < MIN_CHAT_WIDTH
+  const hideList = !searching && !!composer && !modalComposer && width - panes.sidebar - panes.list - panes.composer < MIN_CHAT_WIDTH
   return (
-    <div className="h-full flex">
+    <div className="h-full flex flex-col">
+      <TopBar />
+      <div className="flex-1 min-h-0 flex">
       <Sidebar />
       {mode === 'contacts' ? (
         <>
@@ -117,6 +121,7 @@ export default function App() {
         </>
       )}
       {composer && !modalComposer && <Composer key={composer.key} />}
+      </div>
       {composer && modalComposer && <Composer key={composer.key} />}
       {settingsOpen && <SettingsModal />}
       {onboardingOpen && <AddAccountModal />}

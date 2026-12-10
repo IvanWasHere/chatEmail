@@ -41,8 +41,8 @@ export function ContactsList() {
   return (
     <section className="relative shrink-0 h-full flex flex-col border-r border-[var(--border-soft)]" style={{ width }} aria-label="Contacts">
       <ResizeHandle pane="list" label="Resize contacts list" />
-      <div className="drag h-12 shrink-0 flex items-end px-4 pb-1 gap-2">
-        <h1 className="text-[16px] font-semibold flex-1 no-drag">{t('contacts.title', 'Contacts')}</h1>
+      <div className="h-10 shrink-0 flex items-center px-4 gap-1">
+        <h1 className="text-[15px] font-semibold flex-1">{t('contacts.title', 'Contacts')}</h1>
         <button className="btn btn-ghost btn-square no-drag" title="Add contact" aria-label="Add contact" onClick={() => setAdding(true)}><Plus size={15} /></button>
         <button className={`btn btn-ghost btn-square no-drag ${merging ? 'bg-[var(--accent-primary)]' : ''}`} title="Merge contacts" aria-label="Merge contacts"
           onClick={() => setMerging(merging ? null : [])}><GitMerge size={15} /></button>
@@ -125,7 +125,7 @@ export function ContactDetailView() {
   }, [selectedContactId])
 
   if (!d) {
-    return <div className="flex-1 flex flex-col"><div className="drag h-12" /><div className="flex-1 grid place-items-center text-[var(--text-secondary)]">Select a contact</div></div>
+    return <div className="flex-1 flex flex-col"><div className="flex-1 grid place-items-center text-[var(--text-secondary)]">Select a contact</div></div>
   }
   const c = d.contact
   const dirty = name !== c.name || notes !== c.notes
@@ -144,8 +144,7 @@ export function ContactDetailView() {
 
   return (
     <section className="flex-1 min-w-0 flex flex-col bg-[var(--bg-surface)] overflow-y-auto">
-      <div className="drag h-12 shrink-0" />
-      <div className="px-8 pb-8 max-w-[760px] w-full mx-auto">
+      <div className="px-8 pt-8 pb-8 max-w-[760px] w-full mx-auto">
         <div className="flex items-center gap-4">
           <Avatar name={c.name} email={c.emailAddresses[0] || ''} size={64} url={c.avatarUrl} />
           <div className="flex-1 min-w-0">

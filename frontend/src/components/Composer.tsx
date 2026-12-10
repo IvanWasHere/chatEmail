@@ -33,7 +33,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
   if (!editor) return null
   const b = (active: boolean, label: string, icon: React.ReactNode, run: (e: React.MouseEvent<HTMLElement>) => void) => (
     <button type="button" aria-label={label} title={label} aria-pressed={active} onClick={run}
-      className={`p-1.5 rounded-md ${active ? 'bg-[var(--accent-primary)] text-[#1F2A23]' : 'hover:bg-[var(--bg-surface-alt)] text-[var(--text-secondary)]'}`}>
+      className={`p-1.5 rounded-[4px] ${active ? 'bg-[var(--accent-primary)] text-[#1F2A23]' : 'hover:bg-[var(--bg-surface-alt)] text-[var(--text-secondary)]'}`}>
       {icon}
     </button>
   )
@@ -277,7 +277,7 @@ export function Composer() {
       role="dialog"
       aria-label={title}
     >
-      <div className="drag flex items-center gap-2 px-4 h-12 border-b border-[var(--border-soft)] shrink-0">
+      <div className="flex items-center gap-1 px-4 h-10 border-b border-[var(--border-soft)] shrink-0">
         <h2 className="font-semibold text-[15px] flex-1 no-drag">{t(`composer.${d.mode}`, title)}</h2>
         <span className="text-[11px] text-[var(--text-secondary)] no-drag">
           {dirty ? 'Editing…' : savedAt ? `Draft saved ${clockTime(savedAt)}` : ''}
@@ -327,7 +327,7 @@ export function Composer() {
       )}
       {d.forwardOf && <div className="px-4 pb-1 text-[11px] text-[var(--text-secondary)]">Original attachments will be included.</div>}
 
-      <div className="px-4 py-3 border-t border-[var(--border-soft)] flex items-center gap-2">
+      <div className="px-4 py-2.5 border-t border-[var(--border-soft)] flex items-center gap-1">
         <div className="flex">
           <button className="btn btn-primary !rounded-r-none" onClick={send} disabled={sending} title="Send (⌘↵)">
             {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} {t('composer.send', 'Send')}

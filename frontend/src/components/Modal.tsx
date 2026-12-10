@@ -20,7 +20,7 @@ export function Modal({ title, onClose, children, width = 560, footer }: {
           </div>
         )}
         <div className="overflow-auto flex-1">{children}</div>
-        {footer && <div className="px-5 py-3 border-t border-[var(--border-soft)] flex justify-end gap-2">{footer}</div>}
+        {footer && <div className="px-5 py-3 border-t border-[var(--border-soft)] flex justify-end gap-1">{footer}</div>}
       </div>
     </div>,
     document.body,

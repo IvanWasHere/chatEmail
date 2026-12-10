@@ -83,6 +83,8 @@ interface AppState {
   toggleChecked: (id: string, on?: boolean) => void
   clearChecked: () => void
   setSearchText: (t: string) => void
+  clearSearch: () => void
+  searchFocused: boolean
   setSearchFilters: (f: Partial<SearchFilters>) => void
   runSearch: () => Promise<void>
   loadContacts: () => Promise<void>
@@ -118,6 +120,7 @@ export const useApp = create<AppState>((set, get) => ({
   scrollPositions: {},
   searchText: '',
   searchFilters: emptyFilters,
+  searchFocused: false,
   searchResults: null,
   searching: false,
   contacts: [],
@@ -225,7 +228,11 @@ export const useApp = create<AppState>((set, get) => ({
   },
   clearChecked: () => set({ checked: [] }),
 
-  setSearchText: (t) => set({ searchText: t }),
+  setSearchText: (t) => {
+    // Results render in the mail list, so leave the contacts screen when a search starts.
+    set(t.trim() && get().mode !== 'mail' ? { searchText: t, mode: 'mail' } : { searchText: t })
+  },
+  clearSearch: () => set({ searchText: '', searchFilters: emptyFilters, searchResults: null }),
   setSearchFilters: (f) => {
     set({ searchFilters: { ...get().searchFilters, ...f } })
     void get().runSearch()

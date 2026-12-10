@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Archive, ArchiveRestore, Check, CheckCheck, Forward, GitMerge, MailOpen, Mail, Paperclip, Reply, ReplyAll,
-  Search as SearchIcon, ShieldAlert, Star, Tag, Trash2, X, FileEdit, Clock,
+  ShieldAlert, Star, Tag, Trash2, X, FileEdit, Clock,
 } from 'lucide-react'
 import { useApp, actions } from '../store/app'
 import { Conversations, Messages, errMsg, type Conversation, type Draft } from '../lib/api'
@@ -22,8 +22,6 @@ export function ConversationList() {
   const { t } = useTranslation()
   const s = useApp()
   const { conversations, view, checked, accounts, labels, searchText, searchFilters, searchResults } = s
-  const searchRef = useRef<HTMLInputElement>(null)
-  const debounce = useRef<number>(0)
   const [labelAnchor, setLabelAnchor] = useState<HTMLElement | null>(null)
   const [standaloneDrafts, setStandaloneDrafts] = useState<Draft[]>([])
   const width = useLayout(s => s.widths.list)
@@ -38,11 +36,6 @@ export function ConversationList() {
     void Messages.ListDrafts().then(ds => setStandaloneDrafts(ds.filter(d => !d.conversationId && (!view.accountId || d.accountId === view.accountId))))
   }, [view, conversations])
 
-  const onSearch = (v: string) => {
-    s.setSearchText(v)
-    window.clearTimeout(debounce.current)
-    debounce.current = window.setTimeout(() => void useApp.getState().runSearch(), 180)
-  }
   const searchActive = !!(searchText.trim() || searchFilters.from || searchFilters.hasAttachment || searchFilters.range || searchFilters.accountId || searchFilters.labelId)
   const allChecked = checked.length > 0 && checked.length === conversations.length
 
@@ -63,36 +56,13 @@ export function ConversationList() {
   return (
     <section className="relative shrink-0 h-full flex flex-col border-r border-[var(--border-soft)] bg-[var(--bg-app)]" style={{ width }} aria-label="Conversations">
       <ResizeHandle pane="list" label="Resize conversation list" />
-      <div className="drag h-12 shrink-0 flex items-end px-4 pb-1">
-        <h1 className="text-[16px] font-semibold truncate no-drag">{searchActive ? t('search.title', 'Search') : title}</h1>
+      <div className="h-10 shrink-0 flex items-center px-4">
+        <h1 className="text-[15px] font-semibold truncate">{searchActive ? t('search.title', 'Search') : title}</h1>
       </div>
-      <div className="px-3 pb-2 space-y-2">
-        <div className="relative">
-          <SearchIcon size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" />
-          <input
-            id="global-search"
-            ref={searchRef}
-            className="input pl-8 pr-8"
-            placeholder={t('search.placeholder', 'Search mail, attachments, contacts  ( / )')}
-            value={searchText}
-            onChange={e => onSearch(e.target.value)}
-            onKeyDown={e => {
-              if (e.key === 'Escape') { onSearch(''); s.set({ searchFilters: { accountId: '', labelId: '', from: '', range: '', hasAttachment: false }, searchResults: null }); (e.target as HTMLInputElement).blur() }
-            }}
-            aria-label="Search"
-          />
-          {searchActive && (
-            <button className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" aria-label="Clear search"
-              onClick={() => { onSearch(''); s.set({ searchFilters: { accountId: '', labelId: '', from: '', range: '', hasAttachment: false }, searchResults: null }) }}>
-              <X size={14} />
-            </button>
-          )}
-        </div>
-        {(searchActive || searchRef.current === document.activeElement) && <SearchFilterChips />}
-      </div>
+      {(searchActive || s.searchFocused) && <div className="px-3 pb-2"><SearchFilterChips /></div>}
 
       {checked.length > 0 && !searchActive && (
-        <div className="mx-3 mb-2 card px-2 py-1 flex items-center gap-0.5 fade-in">
+        <div className="mx-3 mb-2 card px-1 py-0.5 flex items-center gap-0 fade-in">
           <button className="btn btn-ghost btn-square" title="Select all" aria-label="Select all"
             onClick={() => s.set({ checked: allChecked ? [] : conversations.map(c => c.id) })}>
             <CheckCheck size={15} />

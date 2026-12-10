@@ -74,7 +74,6 @@ export function ChatView() {
   if (!selectedId) {
     return (
       <div className="flex-1 flex flex-col">
-        <div className="drag h-12 shrink-0" />
         <div className="flex-1 grid place-items-center text-center text-[var(--text-secondary)]">
           <div>
             <div className="text-5xl mb-3">🍃</div>
@@ -111,10 +110,10 @@ export function ChatView() {
   return (
     <section className="flex-1 min-w-0 flex flex-col bg-[var(--bg-surface)]" aria-label="Conversation">
       {/* Header */}
-      <header className="drag shrink-0 border-b border-[var(--border-soft)] px-5 pt-3 pb-3 flex items-center gap-3">
+      <header className="shrink-0 border-b border-[var(--border-soft)] px-5 py-2.5 flex items-center gap-1">
         <button className="btn btn-ghost btn-square no-drag lg:hidden" aria-label="Back" onClick={() => useApp.getState().select('')}><ArrowLeft size={16} /></button>
         <AvatarStack people={conv.participants} />
-        <div className="min-w-0 flex-1 no-drag">
+        <div className="min-w-0 flex-1 ml-2 mr-1">
           <div className="flex items-center gap-2">
             <h2 className="text-[16px] font-semibold truncate">{title}</h2>
             {!group && subtitle && subtitle !== title && <span className="text-[13px] text-[var(--text-secondary)] truncate">· {subtitle}</span>}
@@ -173,7 +172,7 @@ export function ChatView() {
       </div>
 
       {/* Action footer */}
-      <footer className="shrink-0 border-t border-[var(--border-soft)] px-5 py-3 flex items-center gap-2 flex-wrap">
+      <footer className="shrink-0 border-t border-[var(--border-soft)] px-5 py-2.5 flex items-center gap-1 flex-wrap">
         <button className="btn btn-primary" onClick={() => actions.reply('reply', c.id)} title="Reply (r)"><Reply size={15} /> {t('chat.reply', 'Reply')}</button>
         {(group || conv.messages.some(m => m.cc.length > 0)) && (
           <button className="btn" onClick={() => actions.reply('replyAll', c.id)} title="Reply all (a)"><ReplyAll size={15} /> {t('chat.replyAll', 'Reply All')}</button>

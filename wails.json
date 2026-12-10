@@ -7,8 +7,7 @@
   "frontend:dev:watcher": "npm run dev",
   "frontend:dev:serverUrl": "auto",
   "author": {
-    "name": "Ivan Marinkovic",
-    "email": "marinkovic2006@gmail.com"
+    "name": "Ivan Marinkovic"
   },
   "info": {
     "companyName": "chatMail",

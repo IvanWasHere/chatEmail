@@ -131,7 +131,7 @@ function Wizard({ onDone, onCancel }: { onDone: () => void; onCancel?: () => voi
       {error && <div className="text-[12px] text-[#B4413B] bg-[color-mix(in_srgb,var(--accent-secondary)_15%,transparent)] rounded-md px-3 py-2 selectable">{error}</div>}
       {tested && <div className="text-[12px] text-[#2a7f62] flex items-center gap-1"><CheckCircle2 size={13} /> Connection works</div>}
 
-      <div className="flex justify-end gap-2 pt-1">
+      <div className="flex justify-end gap-1 pt-1">
         {auth === 'password' && (
           <button className="btn" onClick={test} disabled={!!busy || !form.email}>
             {busy === 'test' && <Loader2 size={13} className="animate-spin" />} Test connection

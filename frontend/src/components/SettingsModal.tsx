@@ -137,7 +137,7 @@ function AccountEditor({ a }: { a: Account }) {
       {a.authType === 'password' && (
         <input className="input" type="password" placeholder="New password (leave empty to keep current)" value={password} onChange={e => setPassword(e.target.value)} />
       )}
-      <div className="flex gap-2 justify-end">
+      <div className="flex gap-1 justify-end">
         {confirm ? (
           <>
             <span className="text-[12px] self-center text-[var(--text-secondary)]">Remove account and its local mail?</span>

@@ -2,6 +2,8 @@
 #
 #   git tag v0.2.0 && git push origin v0.2.0     → tests, builds all platforms, creates the release
 #   Actions → Release → Run workflow             → same builds, uploaded as workflow artifacts only
+#   Actions → Release → Run workflow, tag=v0.2.0 → builds that tag and publishes/updates its release
+#                                                  (use this to fill in a release whose run failed)
 #
 # macOS signing + notarization runs only when these repository secrets exist (otherwise the app is unsigned):
 #   MACOS_CERTIFICATE          base64 of a "Developer ID Application" .p12
@@ -15,6 +17,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build and publish (e.g. v0.2.0). Leave empty for a test build."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -24,6 +31,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # The tag being released: the pushed tag, or the one given to a manual run (empty = test build).
+  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
   WAILS_VERSION: v2.13.0 # keep in step with github.com/wailsapp/wails/v2 in go.mod
   NODE_VERSION: "22"
 
@@ -33,6 +42,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG || github.ref }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -82,6 +93,8 @@ jobs:
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG || github.ref }}
 
       - uses: actions/setup-go@v5
         with:
@@ -96,8 +109,8 @@ jobs:
       - name: Resolve version
         id: version
         run: |
-          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
-            v="${GITHUB_REF_NAME#v}"
+          if [[ -n "$RELEASE_TAG" ]]; then
+            v="${RELEASE_TAG#v}"
           else
             v="0.0.0-dev.${GITHUB_RUN_NUMBER}+${GITHUB_SHA::7}"
           fi
@@ -133,8 +146,8 @@ jobs:
         run: |
           args=(-clean -platform "${{ matrix.platform }}" -trimpath
                 -ldflags "-s -w -X chatmail/internal/api.Version=${{ steps.version.outputs.version }}")
-          [[ -n "${{ matrix.tags }}" ]] && args+=(-tags "${{ matrix.tags }}")
-          [[ "$RUNNER_OS" == "Windows" ]] && args+=(-nsis -webview2 download)
+          if [[ -n "${{ matrix.tags }}" ]]; then args+=(-tags "${{ matrix.tags }}"); fi
+          if [[ "$RUNNER_OS" == "Windows" ]]; then args+=(-nsis -webview2 download); fi
           wails build "${args[@]}"
           ls -la build/bin
 
@@ -224,7 +237,7 @@ jobs:
   release:
     name: Publish release
     needs: build
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' || inputs.tag != ''
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -242,10 +255,17 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ env.RELEASE_TAG }}
         run: |
+          # The release may already exist: it was drafted in the GitHub UI (which also pushes the tag
+          # and triggers this run), or this job is being re-run. Then just attach/replace the files.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG exists; uploading assets to it."
+            gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            exit 0
+          fi
           prerelease=""
-          [[ "$TAG" == *-* ]] && prerelease="--prerelease"   # v1.2.0-beta.1 → pre-release
+          if [[ "$TAG" == *-* ]]; then prerelease="--prerelease"; fi   # v1.2.0-beta.1 → pre-release
           gh release create "$TAG" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "chatMail $TAG" \

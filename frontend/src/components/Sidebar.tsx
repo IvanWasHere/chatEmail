@@ -18,7 +18,7 @@ function NavItem({ icon, label, active, count, onClick, color, indent = 0 }: {
     <button
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
-      className={`no-drag w-full flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] text-left transition-colors ${
+      className={`no-drag w-full flex items-center gap-2.5 rounded-[4px] px-2.5 py-1 text-[13px] text-left transition-colors ${
         active ? 'bg-[var(--accent-primary)] text-[#1F2A23] font-medium' : 'hover:bg-[color-mix(in_srgb,var(--accent-primary)_25%,transparent)]'
       }`}
       style={{ paddingLeft: 10 + indent * 14 }}
@@ -70,13 +70,12 @@ export function Sidebar() {
   return (
     <aside className="relative shrink-0 h-full flex flex-col bg-[var(--bg-surface-alt)] border-r border-[var(--border-soft)]" style={{ width }} aria-label="Mailboxes">
       <ResizeHandle pane="sidebar" label="Resize sidebar" />
-      <div className="drag h-12 shrink-0" />
-      <div className="px-3 pb-3">
-        <button className="btn btn-primary w-full justify-center py-2.5 no-drag" onClick={() => openComposer({})}>
+      <div className="px-3 pt-3 pb-3">
+        <button className="btn btn-primary w-full justify-center !py-2 no-drag" onClick={() => openComposer({})}>
           <PenSquare size={16} /> {t('sidebar.compose', 'Compose')}
         </button>
       </div>
-      <nav className="flex-1 overflow-y-auto px-2 pb-3 space-y-0.5">
+      <nav className="flex-1 overflow-y-auto px-2 pb-3 space-y-px">
         <NavItem icon={<Inbox size={16} />} label={t('sidebar.unified', 'Unified Inbox')} count={counts.inbox} active={is('inbox')} onClick={() => go('inbox')} />
         <NavItem icon={<Star size={16} />} label={t('sidebar.starred', 'Starred')} active={is('starred')} onClick={() => go('starred')} />
         <NavItem icon={<Send size={16} />} label={t('sidebar.sent', 'Sent')} active={is('sent')} onClick={() => go('sent')} />
