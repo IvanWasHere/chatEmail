@@ -337,7 +337,9 @@ func (s *Settings) OpenURL(url string) {
 }
 func (s *Settings) SetTitle(title string) { runtime.WindowSetTitle(s.c.Ctx(), title) }
 
-const Version = "0.1.0"
+// Version is shown in Settings → About. Release builds set it from the git tag:
+// -ldflags "-X chatmail/internal/api.Version=1.2.3"
+var Version = "0.1.0-dev"
 
 // Services builds every bound service around one core.
 func Services(c *core.Core) []interface{} {

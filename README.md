@@ -497,6 +497,39 @@ TipTap, i18next                         core:  sync (IMAP IDLE) · threading · 
 - `cd frontend && npx tsc --noEmit` type-checks the UI.
 - After changing Go API signatures, run `wails generate module` to refresh `frontend/wailsjs`.
 
+## Releases
+
+`.github/workflows/release.yml` builds chatMail on native GitHub runners and publishes a GitHub Release.
+
+```sh
+git tag v0.2.0
+git push origin v0.2.0      # tags containing "-" (v0.3.0-beta.1) are marked as pre-releases
+```
+
+The workflow runs these jobs in order:
+
+1. **Test:** frontend type-check and build, `go vet`, and the Go tests. A failure stops the release.
+2. **Build:** three runners in parallel. The tag's version is written into the app (Settings → About), the
+   Windows file properties and the macOS `Info.plist`.
+
+   | Runner | Output |
+   | --- | --- |
+   | macOS | `chatMail-<ver>-macos-universal.zip`, one `.app` for both Apple Silicon and Intel |
+   | Windows | `chatMail-<ver>-windows-amd64-setup.exe` (NSIS installer that fetches WebView2 if needed) and a portable `chatMail-<ver>-windows-amd64.exe` |
+   | Linux (Ubuntu 24.04) | `chatMail-<ver>-linux-amd64.tar.gz` with the binary, icon, `.desktop` file and install notes. Needs WebKitGTK 4.1 |
+
+3. **Release:** collects the files, adds `SHA256SUMS.txt`, and creates the GitHub Release with notes generated from
+   the commits since the last tag.
+
+Running it from **Actions → Release → Run workflow** does the same builds but only uploads them as workflow
+artifacts (kept for 14 days), without creating a release.
+
+**macOS signing (optional).** Without the secrets below, the macOS app is unsigned, and users have to right-click →
+Open the first time. Adding these repository secrets turns on code signing, notarization and stapling:
+`MACOS_CERTIFICATE` (base64 of a Developer ID Application `.p12`), `MACOS_CERTIFICATE_PWD`, `MACOS_SIGN_IDENTITY`,
+`APPLE_ID`, `APPLE_TEAM_ID` and `APPLE_APP_PASSWORD`. The Windows builds are not code-signed, so SmartScreen may warn
+on first run.
+
 ## Known limitations
 
 - **OAuth needs your own app registration.** Without one, Gmail and Microsoft accounts use app passwords.
@@ -507,3 +540,7 @@ TipTap, i18next                         core:  sync (IMAP IDLE) · threading · 
 - **Notifications on macOS** need a signed app bundle. The **unread badge** is a dock badge on macOS and the window
   title elsewhere.
 - **Translations:** the i18n framework is in place, but only English exists so far.
+
+## License
+
+chatMail is released under the [MIT License](LICENSE).
